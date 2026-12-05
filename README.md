@@ -6,7 +6,7 @@ Site demonstrativo para restaurante, criado como projeto de portfólio.
 
 ## 🔗 Demonstração ao vivo
 
-[https://muse.ai/s/site-restaurante-demo-bk6xpx0xk09xfpf/bNjsE6W08-st0qN5zgTUyO5Hwx08q5ZtaHSLubuZW4M](https://muse.ai/s/site-restaurante-demo-bk6xpx0xk09xfpf/bNjsE6W08-st0qN5zgTUyO5Hwx08q5ZtaHSLubuZW4M)
+[https://vinicalsouza.github.io/sabor-e-brasa/](https://vinicalsouza.github.io/sabor-e-brasa/)
 
 ## 📅 Data
 
