@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sabor & Brasa — restaurante brasileiro em São Roque. Feijoada, picanha na brasa e moqueca. Site de demonstração para portfólio.">
+<link rel="icon" href="data:,">
+<title>Sabor & Brasa — Restaurante Brasileiro | Site Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF4; --surface:#FFFFFF; --card:#FFF4E6; --ink:#211712; --muted:#6F5E52;
+  --accent:#B33A1B; --accent-dark:#8F2C12; --accent-soft:#FDECE4;
+  --green:#1E4634; --gold:#C08A2B; --line:#EBDCC9;
+  --header-bg:rgba(255,251,244,.92);
+  --shadow:0 18px 40px rgba(60,30,10,.13);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171210; --surface:#221A15; --card:#261D16; --ink:#F8EEE3; --muted:#C9B4A2;
+    --accent:#EE6F3E; --accent-dark:#FF8A5C; --accent-soft:#3A2115;
+    --green:#7BC49A; --gold:#E2B15E; --line:#3D2E23;
+    --header-bg:rgba(23,18,16,.92);
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:22px;flex:none}
+.brand strong{font-family:"Playfair Display",serif;font-size:21px;line-height:1;display:block}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav.main{display:flex;gap:4px;align-items:center}
+nav.main a{text-decoration:none;font-weight:700;font-size:15px;padding:12px 14px;border-radius:999px;color:var(--muted)}
+nav.main a:hover{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:15px;text-decoration:none;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-whats{background:#1FA855;color:#fff}
+.btn-whats:hover{background:#178A44}
+.menu-btn{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:22px;color:var(--ink)}
+@media(max-width:860px){
+  nav.main{display:none;position:absolute;top:72px;left:16px;right:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;flex-direction:column;align-items:stretch;box-shadow:var(--shadow)}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 16px}
+  .menu-btn{display:grid;place-items:center}
+  .header-cta{display:none}
+}
+
+/* Hero */
+.hero{padding:52px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding:32px 0 48px}}
+.demo-tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.demo-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero-lead{font-size:18px;color:var(--muted);margin:20px 0 28px;max-width:52ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-meta div strong{font-family:"Playfair Display",serif;font-size:24px;display:block;line-height:1}
+.hero-meta div span{font-size:13px;color:var(--muted);font-weight:600}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:560px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+@media(max-width:900px){.hero-photo img{height:380px}}
+.hero-card{position:absolute;left:-14px;bottom:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;max-width:290px}
+@media(max-width:560px){.hero-card{left:12px;right:12px;max-width:none}}
+.hero-card .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.hero-card strong{font-size:14.5px;display:block;line-height:1.3}
+.hero-card span{font-size:12.5px;color:var(--muted)}
+
+/* Info strip */
+.strip{background:var(--green);color:#EAF5EE}
+@media (prefers-color-scheme: dark){.strip{background:#12291D}}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:20px 0}
+@media(max-width:860px){.strip-in{grid-template-columns:1fr 1fr}}
+.strip-item{display:flex;gap:12px;align-items:flex-start;padding:6px 10px}
+.strip-item .ic{font-size:22px;line-height:1.2}
+.strip-item strong{display:block;font-size:14.5px}
+.strip-item span{font-size:13px;opacity:.82}
+
+/* Sections */
+section{padding:72px 0}
+@media(max-width:640px){section{padding:52px 0}}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:16.5px}
+
+/* Sobre */
+.sobre-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center}
+@media(max-width:900px){.sobre-grid{grid-template-columns:1fr;gap:28px}}
+.sobre-grid img{width:100%;height:440px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+@media(max-width:640px){.sobre-grid img{height:300px}}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+.checks li span{color:var(--muted);font-weight:500;display:block;font-size:14.5px}
+
+/* Destaques */
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.dish-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+.dish{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.dish img{width:100%;height:230px;object-fit:cover}
+.dish-body{padding:22px}
+.dish-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dish h3{font-size:21px}
+.tag{flex:none;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.dish p{color:var(--muted);font-size:14.5px;margin:10px 0 16px}
+.dish-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:16px}
+.price{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;color:var(--accent)}
+.price small{font-size:13px;color:var(--muted);font-family:"Manrope",sans-serif;font-weight:600}
+.dish-foot a{font-weight:800;font-size:14px;color:var(--green);text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* Cardápio */
+.menu-section{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{min-height:48px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;transition:.15s}
+.tab:hover{border-color:var(--accent);color:var(--accent)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+@media(max-width:760px){.menu-list{grid-template-columns:1fr}}
+.menu-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:16px;justify-content:space-between}
+.menu-item h4{margin:0 0 4px;font-size:16.5px}
+.menu-item p{color:var(--muted);font-size:13.5px;line-height:1.5}
+.menu-item .mp{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;color:var(--accent);white-space:nowrap}
+.menu-note{margin-top:22px;color:var(--muted);font-size:14px;text-align:center}
+
+/* Galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr}}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative}
+.gal img{width:100%;height:240px;object-fit:cover;transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:700;font-size:14px}
+@media(max-width:640px){.gal img{height:180px}}
+
+/* Depoimentos */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.testi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.testi .stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.testi p{font-size:15.5px}
+.testi footer{margin-top:18px;display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.testi footer strong{display:block;font-size:14.5px;line-height:1.3}
+.testi footer span{font-size:12.5px;color:var(--muted)}
+
+/* Reserva */
+.reserva-box{background:var(--green);border-radius:26px;padding:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;color:#EDF6F0}
+@media (prefers-color-scheme: dark){.reserva-box{background:#12291D}}
+@media(max-width:900px){.reserva-box{grid-template-columns:1fr;padding:28px;gap:28px}}
+.reserva-box h2{font-size:clamp(28px,3.6vw,38px);color:#fff}
+.reserva-box .lead{opacity:.85;margin-top:14px}
+.reserva-points{margin-top:24px;display:grid;gap:12px;font-weight:600;font-size:15px}
+.reserva-points div{display:flex;gap:10px;align-items:center}
+form.reserva{background:#fff;color:#211712;border-radius:18px;padding:26px;display:grid;gap:14px}
+@media (prefers-color-scheme: dark){form.reserva{background:#FFF9F1}}
+form.reserva label{font-size:13px;font-weight:800;letter-spacing:.02em;display:block;margin-bottom:6px}
+form.reserva input,form.reserva select{width:100%;min-height:50px;border:1.5px solid #E3D5C3;border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;background:#FFFCF7;color:#211712}
+form.reserva input:focus,form.reserva select:focus{outline:2px solid var(--accent);border-color:transparent}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.f-row{grid-template-columns:1fr}}
+.form-msg{display:none;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.55}
+.form-msg.ok{display:block;background:#E7F6EC;border:1px solid #9FD8AE;color:#14532D}
+.form-msg.err{display:block;background:#FDECEA;border:1px solid #F3B3AC;color:#7A1E12}
+.form-msg a{font-weight:800}
+
+/* Contato */
+.contato-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.contato-grid{grid-template-columns:1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.info-card .ic{font-size:26px;margin-bottom:10px}
+.info-card h3{font-size:19px;margin-bottom:8px}
+.info-card p,.info-card li{color:var(--muted);font-size:15px}
+.info-card ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.info-card ul li{display:flex;justify-content:space-between;gap:12px}
+.info-card a{color:var(--accent);font-weight:800;text-decoration:none}
+
+/* Footer */
+footer.site{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:8px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer.site p{color:var(--muted);font-size:13.5px;max-width:56ch}
+.credit{margin-top:14px;font-size:13px;color:var(--muted)}
+.credit strong{color:var(--ink)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.gal img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio" aria-label="Sabor e Brasa — início">
+      <span class="brand-mark">S</span>
+      <span><strong>Sabor &amp; Brasa</strong><small>Restaurante Brasileiro</small></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#depoimentos">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#reserva">Reservar mesa</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="demo-tag">Site de demonstração • Portfólio</span>
+        <h1>Comida brasileira na brasa, <em>servida com alma</em> em São Roque</h1>
+        <p class="hero-lead">Feijoada de sábado, picanha no ponto certo e moqueca que chega borbulhando à mesa. Um restaurante de bairro, com receita de família e ingredientes da região.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cardapio">Ver o cardápio</a>
+          <a class="btn btn-outline" href="#reserva">Reservar mesa →</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>4,9 ★</strong><span>avaliação dos clientes</span></div>
+          <div><strong>+30</strong><span>pratos no cardápio</span></div>
+          <div><strong>Ter a Sáb</strong><span>almoço e jantar • Dom só almoço</span></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/hero.jpg" alt="Salão do restaurante Sabor e Brasa com mesas postas e luminárias de palha em luz quente" fetchpriority="high">
+        <div class="hero-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <strong>“A melhor feijoada da região”</strong>
+            <span>— avaliação de cliente no salão</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div class="strip-item"><span class="ic">🕐</span><div><strong>Horários da casa</strong><span>Ter–Sex 11h–15h e 18h–22h30 • Sáb 11h–23h • Dom 11h–16h</span></div></div>
+      <div class="strip-item"><span class="ic">📍</span><div><strong>Centro de São Roque – SP</strong><span>Rua Exemplo, 123 — endereço fictício</span></div></div>
+      <div class="strip-item"><span class="ic">🛵</span><div><strong>Delivery e retirada</strong><span>Pedidos pelo WhatsApp</span></div></div>
+      <div class="strip-item"><span class="ic">🎉</span><div><strong>Eventos e confraternizações</strong><span>Salão para até 60 pessoas</span></div></div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap sobre-grid">
+      <img src="assets/chef.jpg" alt="Chef finalizando um prato na cozinha do restaurante" loading="lazy">
+      <div>
+        <p class="kicker">Nossa história</p>
+        <h2 class="serif" style="font-size:clamp(30px,4vw,42px)">Receita de família, fogo de verdade</h2>
+        <p style="color:var(--muted);margin-top:16px">O Sabor &amp; Brasa nasceu da cozinha da Dona Marta: panela de barro, lenha e tempo. Hoje, a segunda geração mantém o mesmo cuidado — tempero feito na casa, carnes selecionadas e o feijão que cozinha por horas, sem atalho.</p>
+        <ul class="checks">
+          <li><div>Ingredientes da região<span>Verduras e carnes de produtores de São Roque e arredores.</span></div></li>
+          <li><div>Feijoada completa aos sábados<span>Com couve, laranja, farofa crocante e vinagrete da casa.</span></div></li>
+          <li><div>Opções vegetarianas todos os dias<span>Moqueca de banana-da-terra, escondidinho de legumes e mais.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section id="destaques" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">Pratos assinatura</p>
+        <h2>Os queridinhos da casa</h2>
+        <p>Três pratos que resumem a nossa cozinha — e que fazem o cliente voltar.</p>
+      </div>
+      <div class="dish-grid">
+        <article class="dish">
+          <img src="assets/feijoada.jpg" alt="Prato de feijoada completa com arroz branco, couve, farofa e laranja" loading="lazy">
+          <div class="dish-body">
+            <div class="dish-top"><h3>Feijoada Completa</h3><span class="tag">Sábado</span></div>
+            <p>Feijão preto encorpado com carnes selecionadas, arroz soltinho, couve na manteiga, farofa crocante, laranja e vinagrete.</p>
+            <div class="dish-foot"><span class="price">R$ 54 <small>/ pessoa</small></span><a href="#reserva">Reservar →</a></div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="assets/picanha.jpg" alt="Picanha fatiada na tábua com legumes grelhados e molho chimichurri" loading="lazy">
+          <div class="dish-body">
+            <div class="dish-top"><h3>Picanha na Brasa</h3><span class="tag">Mais pedida</span></div>
+            <p>Corte nobre selado na brasa, fatiado na tábua com chimichurri da casa, legumes grelhados e farofa de manteiga.</p>
+            <div class="dish-foot"><span class="price">R$ 118 <small>/ serve 2</small></span><a href="#reserva">Reservar →</a></div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="assets/moqueca.jpg" alt="Moqueca de peixe e camarão servida na panela de barro com coentro" loading="lazy">
+          <div class="dish-body">
+            <div class="dish-top"><h3>Moqueca da Casa</h3><span class="tag">Panela de barro</span></div>
+            <p>Peixe fresco e camarões no leite de coco com dendê, pimentões e coentro. Acompanha arroz branco e pirão.</p>
+            <div class="dish-foot"><span class="price">R$ 96 <small>/ serve 2</small></span><a href="#reserva">Reservar →</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio" class="menu-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Cardápio</p>
+        <h2>Escolha por categoria</h2>
+        <p>Toque em uma categoria para ver os itens. Preços de demonstração, como em um cardápio real de restaurante.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias do cardápio" id="tabs"></div>
+      <div class="menu-list" id="menuList"></div>
+      <p class="menu-note">Taxa de serviço de 10% opcional • Aceitamos Pix, cartão e vale-refeição • Cardápio de demonstração</p>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Galeria</p>
+        <h2>Direto da nossa cozinha</h2>
+      </div>
+      <div class="gal">
+        <figure><img src="assets/caipirinha.jpg" alt="Caipirinha de limão com gelo em copo baixo" loading="lazy"><figcaption>Caipirinha de limão</figcaption></figure>
+        <figure><img src="assets/feijoada.jpg" alt="Feijoada servida com acompanhamentos" loading="lazy"><figcaption>Feijoada de sábado</figcaption></figure>
+        <figure><img src="assets/brigadeiro.jpg" alt="Brigadeiros de chocolate em forminhas" loading="lazy"><figcaption>Brigadeiro da casa</figcaption></figure>
+        <figure><img src="assets/moqueca.jpg" alt="Moqueca na panela de barro" loading="lazy"><figcaption>Moqueca na panela de barro</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">Avaliações</p>
+        <h2>Quem veio, recomenda</h2>
+        <p>Depoimentos fictícios de demonstração, no formato que um restaurante real exibiria.</p>
+      </div>
+      <div class="testi-grid">
+        <article class="testi">
+          <div class="stars">★★★★★</div>
+          <p>“A feijoada de sábado virou programa fixo da família. Atendimento rápido mesmo com a casa cheia e a couve é a melhor que já comi.”</p>
+          <footer><span class="avatar">C</span><div><strong>Camila R.</strong><span>São Roque – SP</span></div></footer>
+        </article>
+        <article class="testi">
+          <div class="stars">★★★★★</div>
+          <p>“Reservei pelo site para o aniversário da minha mãe. Mesa pronta na hora, picanha no ponto exato e ainda ganhamos a sobremesa.”</p>
+          <footer><span class="avatar">F</span><div><strong>Felipe M.</strong><span>Mairinque – SP</span></div></footer>
+        </article>
+        <article class="testi">
+          <div class="stars">★★★★★</div>
+          <p>“A moqueca chega borbulhando na panela de barro e o pirão é surreal. Preço justo pelo que entrega. Já indiquei para todo mundo do trabalho.”</p>
+          <footer><span class="avatar">A</span><div><strong>Ana Paula S.</strong><span>Itu – SP</span></div></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section id="reserva" style="padding-top:8px">
+    <div class="wrap">
+      <div class="reserva-box">
+        <div>
+          <h2>Reserve sua mesa em menos de 1 minuto</h2>
+          <p class="lead">Preencha ao lado e confirme pelo WhatsApp. A gente guarda sua mesa por 15 minutos após o horário marcado.</p>
+          <div class="reserva-points">
+            <div>📅 &nbsp;Reservas Ter–Sáb (almoço e jantar) e Dom (almoço)</div>
+            <div>👥 &nbsp;Grupos acima de 10 pessoas: fale com a gente</div>
+            <div>🎂 &nbsp;Aniversariante ganha a sobremesa da casa</div>
+          </div>
+        </div>
+        <form class="reserva" id="reservaForm" novalidate>
+          <div>
+            <label for="rNome">Seu nome</label>
+            <input id="rNome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name" required>
+          </div>
+          <div class="f-row">
+            <div>
+              <label for="rData">Data</label>
+              <input id="rData" type="date" required>
+            </div>
+            <div>
+              <label for="rHora">Horário</label>
+              <select id="rHora" required>
+                <option value="">Selecione…</option>
+                <option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
+                <option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-row">
+            <div>
+              <label for="rPessoas">Pessoas</label>
+              <select id="rPessoas" required>
+                <option value="">Selecione…</option>
+                <option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option>
+                <option>5 pessoas</option><option>6 pessoas</option><option>7 pessoas</option><option>8+ pessoas</option>
+              </select>
+            </div>
+            <div>
+              <label for="rTel">Seu WhatsApp</label>
+              <input id="rTel" type="tel" placeholder="(11) 99999-9999" autocomplete="tel">
+            </div>
+          </div>
+          <button class="btn btn-whats" type="submit" style="width:100%">Confirmar reserva pelo WhatsApp</button>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Visite a gente</p>
+        <h2>Horários e contato</h2>
+      </div>
+      <div class="contato-grid">
+        <div class="info-card">
+          <div class="ic">📍</div>
+          <h3>Endereço</h3>
+          <p>Rua Exemplo, 123 — Centro<br>São Roque – SP<br><br>Endereço fictício, usado apenas nesta demonstração. Estacionamento conveniado ao lado.</p>
+        </div>
+        <div class="info-card">
+          <div class="ic">🕐</div>
+          <h3>Horários</h3>
+          <ul>
+            <li><span>Terça a sexta</span><strong>11h–15h • 18h–22h30</strong></li>
+            <li><span>Sábado</span><strong>11h–23h</strong></li>
+            <li><span>Domingo</span><strong>11h–16h</strong></li>
+            <li><span>Segunda</span><strong>Fechado</strong></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic">💬</div>
+          <h3>Fale com a gente</h3>
+          <p>Pedidos, reservas e eventos:<br><br>
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp (11) 99999-9999</a><br>
+          <span style="font-size:13px">Número fictício de demonstração</span><br><br>
+          contato@saborebrasa.example</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="#inicio" style="margin-bottom:12px">
+        <span class="brand-mark">S</span>
+        <span><strong>Sabor &amp; Brasa</strong><small>Restaurante Brasileiro</small></span>
+      </a>
+      <p>Comida brasileira feita na brasa em São Roque – SP. Feijoada, picanha, moqueca e aquele atendimento de restaurante de bairro.</p>
+      <p class="credit">Site de demonstração criado por <strong>Vinícius Almendanha de Souza</strong> — Desenvolvedor Front-End • HTML, CSS e JavaScript • FATEC São Roque. Restaurante, preços, depoimentos e contatos são fictícios, para fins de portfólio.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-outline" href="#cardapio" style="min-height:44px;padding:10px 18px">Cardápio</a>
+      <a class="btn btn-primary" href="#reserva" style="min-height:44px;padding:10px 18px">Reservar mesa</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+(function(){
+  // Mobile nav
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mainNav');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nav.classList.remove('open'); btn.textContent='☰'; btn.setAttribute('aria-expanded','false'); }});
+
+  // Cardápio
+  var MENU={
+    "Entradas":[
+      {n:"Bolinho de feijoada (6 un.)",d:"Massa de feijão preto com couve e bacon, molho de pimenta da casa.",p:"R$ 28"},
+      {n:"Pastel de queijo coalho (4 un.)",d:"Massa crocante, queijo coalho e geleia de pimenta agridoce.",p:"R$ 26"},
+      {n:"Torresmo crocante",d:"Torresmo pururuca com limão e molho de alho assado.",p:"R$ 32"},
+      {n:"Caldo de feijão da casa",d:"Caldinho encorpado com torresmo, couve fatiada e torrada.",p:"R$ 18"},
+      {n:"Salada da horta",d:"Folhas frescas, tomate, cebola roxa e vinagrete de limão.",p:"R$ 22"},
+      {n:"Pão de alho na brasa",d:"Pão italiano com manteiga de alho e ervas, finalizado na brasa.",p:"R$ 16"}
+    ],
+    "Pratos principais":[
+      {n:"Feijoada completa",d:"Feijão preto com carnes, arroz, couve, farofa, laranja e vinagrete. Aos sábados.",p:"R$ 54"},
+      {n:"Picanha na brasa (serve 2)",d:"Com chimichurri, legumes grelhados, arroz e farofa de manteiga.",p:"R$ 118"},
+      {n:"Moqueca da casa (serve 2)",d:"Peixe e camarão no leite de coco e dendê, com arroz e pirão.",p:"R$ 96"},
+      {n:"Frango caipira na panela",d:"Frango de quintal em molho encorpado, angu mole e quiabo.",p:"R$ 48"},
+      {n:"Escondidinho de carne seca",d:"Purê de mandioca, carne seca desfiada e queijo coalho gratinado.",p:"R$ 46"},
+      {n:"Moqueca vegetariana",d:"Banana-da-terra e legumes no leite de coco, com arroz e farofa.",p:"R$ 42"}
+    ],
+    "Sobremesas":[
+      {n:"Pudim de leite condensado",d:"Receita da Dona Marta, com calda de caramelo e flor de sal.",p:"R$ 16"},
+      {n:"Brigadeiro de colher",d:"Brigadeiro cremoso servido morno com farofa de castanha.",p:"R$ 14"},
+      {n:"Cocada de forno",d:"Cocada dourada com sorvete de creme e calda de rapadura.",p:"R$ 18"},
+      {n:"Mousse de maracujá",d:"Mousse leve com calda de maracujá fresco e hortelã.",p:"R$ 15"}
+    ],
+    "Bebidas":[
+      {n:"Caipirinha de limão",d:"Cachaça artesanal, limão taiti, açúcar e muito gelo.",p:"R$ 22"},
+      {n:"Caipirinha de maracujá",d:"Versão tropical da clássica, com polpa fresca da fruta.",p:"R$ 24"},
+      {n:"Suco natural (500 ml)",d:"Laranja, maracujá, abacaxi com hortelã ou limonada suíça.",p:"R$ 12"},
+      {n:"Caldo de cana com limão",d:"Moído na hora, com limão e gengibre (sazonal).",p:"R$ 10"},
+      {n:"Refrigerante lata",d:"Coca-Cola, Guaraná Antarctica e outras opções.",p:"R$ 7"},
+      {n:"Água mineral",d:"Com ou sem gás, garrafa 500 ml.",p:"R$ 5"}
+    ]
+  };
+  var tabsEl=document.getElementById('tabs'), listEl=document.getElementById('menuList');
+  var cats=Object.keys(MENU);
+  function render(cat){
+    listEl.innerHTML=MENU[cat].map(function(it){
+      return '<div class="menu-item"><div><h4>'+it.n+'</h4><p>'+it.d+'</p></div><span class="mp">'+it.p+'</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.children,function(b){ b.classList.toggle('active', b.textContent===cat); b.setAttribute('aria-selected', b.textContent===cat?'true':'false'); });
+  }
+  cats.forEach(function(cat,i){
+    var b=document.createElement('button');
+    b.className='tab'+(i===0?' active':''); b.textContent=cat; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ render(cat); });
+    tabsEl.appendChild(b);
+  });
+  render(cats[0]);
+
+  // Reserva -> WhatsApp
+  var form=document.getElementById('reservaForm'), msg=document.getElementById('formMsg');
+  var dateInput=document.getElementById('rData');
+  var today=new Date(); var iso=today.toISOString().split('T')[0]; dateInput.min=iso;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('rNome').value.trim();
+    var data=dateInput.value, hora=document.getElementById('rHora').value, pessoas=document.getElementById('rPessoas').value;
+    msg.className='form-msg';
+    if(!nome||!data||!hora||!pessoas){
+      msg.classList.add('err');
+      msg.textContent='Preencha nome, data, horário e número de pessoas para confirmar a reserva.';
+      return;
+    }
+    var dataBR=data.split('-').reverse().join('/');
+    var texto='Olá, Sabor & Brasa! Quero reservar uma mesa.\n\nNome: '+nome+'\nData: '+dataBR+'\nHorário: '+hora+'\nPessoas: '+pessoas;
+    var url='https://wa.me/5511999999999?text='+encodeURIComponent(texto);
+    msg.classList.add('ok');
+    msg.innerHTML='Reserva pronta, <strong>'+nome.split(' ')[0]+'</strong>! Mesa para <strong>'+pessoas+'</strong> em <strong>'+dataBR+' às '+hora+'</strong>. <a href="'+url+'" target="_blank" rel="noopener">Toque aqui para confirmar no WhatsApp →</a>';
+    window.open(url,'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
